@@ -1,0 +1,32 @@
+Functional Programming Final Project Proposal
+
+We are planning to create an interpreter for a small imperative programming language. We want semantics similar to Python (to make things interesting, since Haskell is pure). Our language will be dynamically typed and support the following types: Int, Float, String, Boolean, None, List, and Dict. Our language will support the standard control flow constructs: for loops (with break and continue), while loops, and if/else. We will support the standard expressions: binary operators (*, /, //, %, +, -, <<, >>, &, |, ^, and, or), unary operators (-, not, ~), indexing (x[y]), and method calls (x.f(y)).
+
+As our “easy” milestone, we are planning to support only a sequence of statements:
+
+let a = [1, 2, 3];
+let b = a;
+a.push(4);
+assert a.len() == 4;
+assert b.len() == 4;
+
+These programs won’t be able to do much other than check that assertions pass. To get to this point, we’ll have to parse the source code into an AST and write a tree-walking interpreter that operates on the AST. We will have to figure out how to support mutable values in Haskell.
+
+As our “medium” goal, we can add support for functions:
+
+fn double(x) { return 2 * x; }
+
+fn main(args) {
+    assert double(args.len()) == 2;
+}
+
+This will require adding function definition and function call expressions to the parser/AST and updating the interpreter so that it knows how to handle call frames/variable scoping. To keep things simple, our source files will consist of a sequence of functions with one main function. (That is, no closures or global variables).
+
+We could go in a few different directions for our “challenge” goal. We could add support for closures. Or (probably more fun) we could add some built-in functions for IO (like Python’s print and input functions). We could also do something more exciting than just text IO like pictures or sounds (see references [1]-[3]).
+
+References:
+[1] https://strudel.cc/
+[2] https://tidalcycles.org/
+[3] https://docs.racket-lang.org/teachpack/2htdpimage.html
+[4] https://craftinginterpreters.com/contents.html
+
